@@ -32,3 +32,6 @@ work/
 *.log
 *.dSYM/
 Config/*.local.xcconfig
+
+# Local install helper (personal signing/device setup)
+Tools/refresh.sh
