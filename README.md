@@ -2,6 +2,8 @@
 
 **Show what you mean.**
 
+[Deutsch](README.de.md)
+
 Live screen annotations for macOS, with an Apple Pencil companion for iPad.
 
 Draw over a presentation, website, or software demo without changing the underlying content. Use your Mac's keyboard and trackpad, or draw on an iPad while viewing the selected Mac display.
@@ -202,7 +204,7 @@ The ZIP is written beside the project by default. It excludes build products, us
 
 This is a private hobby project, built in my spare time. It is provided as is, without any warranty and without support: I do not promise that it is free of errors, that it will be maintained, or that issues and questions will be answered. Use it at your own risk and back up your data first.
 
-*Deutsch:* Privates Hobbyprojekt, ohne Gewähr und ohne Support. Die Nutzung erfolgt auf eigene Gefahr.
+*Deutsch:* Privates Hobbyprojekt, ohne Gewähr und ohne Support. Die Nutzung erfolgt auf eigene Gefahr. Mehr dazu in der [deutschen Beschreibung](README.de.md#ohne-gewähr-ohne-support).
 
 ## License and AI-assisted development
 
