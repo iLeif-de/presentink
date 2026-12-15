@@ -38,7 +38,7 @@ Siehe die [Versionshinweise zu 0.9.2](Docs/ReleaseNotes-0.9.2.md) (Englisch), di
 - Ein Mac mit **macOS 27 oder neuer**.
 - **Xcode 27.2** mit den SDKs für macOS und iPadOS 27, wie in der geprüften Bauumgebung.
 - Für die Begleit-App: ein iPad mit **iPadOS 27 oder neuer**; ein Apple Pencil wird empfohlen.
-- Ein Apple-Entwicklerteam und passende Signierung für die Mac-App, ihre Kurzbefehle-Erweiterung und die Installation auf einem echten iPad.
+- Eine Apple ID in Xcode, um die Mac-App, ihre Kurzbefehle-Erweiterung und die iPad-App zu signieren. **Mit einer kostenlosen Apple ID (Personal Team) starten Mac- und iPad-App nach 7 Tagen nicht mehr** und müssen über Xcode neu installiert werden. Mit dem kostenpflichtigen Apple Developer Program hält eine Installation ein Jahr.
 - Python 3, um die Hilfe für den Offline-Gebrauch und das Quellcode-ZIP zu erzeugen. Zum Ausführen der Apps wird Python nicht gebraucht.
 
 Die beiden Swift-Pakete liegen im Projekt bei. Zum Bauen sind weder ein OpenAI-API-Schlüssel noch ein Cloud-Dienst noch das Herunterladen fremder Pakete nötig.

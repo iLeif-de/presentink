@@ -38,7 +38,7 @@ See the [0.9.2 release notes](Docs/ReleaseNotes-0.9.2.md), [documentation index]
 - A Mac running **macOS 27 or later**.
 - **Xcode 27.2** with the macOS and iPadOS 27 SDKs for the tested build environment.
 - For the companion: an iPad running **iPadOS 27 or later**; Apple Pencil is recommended.
-- An Apple development team and suitable signing/provisioning for the Mac app, its Shortcuts extension, and a physical iPad installation.
+- An Apple ID in Xcode to sign the Mac app, its Shortcuts extension, and the iPad app. **With a free Apple ID (Personal Team), the Mac and iPad apps stop launching after 7 days** and must be reinstalled from Xcode. With the paid Apple Developer Program, an installation lasts one year.
 - Python 3 for generating the offline help and source ZIP. No Python dependency is needed to run the apps.
 
 The two Swift packages are included locally. Building does not require an OpenAI API key, cloud service, or third-party package download.
