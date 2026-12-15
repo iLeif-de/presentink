@@ -46,7 +46,7 @@ Die beiden Swift-Pakete liegen im Projekt bei. Zum Bauen sind weder ein OpenAI-A
 ## In Xcode bauen und starten
 
 1. Den Quellcode herunterladen oder klonen und **`PresentInk.xcodeproj`** öffnen.
-2. Unter **Signing & Capabilities** dein eigenes Team wählen und die automatische Signierung einschalten. Für **PresentInkMac** und **PresentInkShortcuts** dasselbe Team verwenden, weil beide eine gemeinsame Schlüsselbund-Gruppe nutzen.
+2. `Config/Signing.local.xcconfig` anlegen (wird von Git ignoriert), mit deiner Team-Kennung: `DEVELOPMENT_TEAM = DEINETEAMID`. Alle Ziele lesen sie von dort, so nutzen **PresentInkMac** und **PresentInkShortcuts** dasselbe Team, wie es ihre gemeinsame Schlüsselbund-Gruppe verlangt. Unter **Signing & Capabilities** das Team leer lassen und die automatische Signierung eingeschaltet lassen. Der iPad-Simulator baut auch ohne diese Datei.
 3. Schema und Ziel passend wählen:
 
 | App | Schema | Ziel |
@@ -63,7 +63,7 @@ Ein echtes iPad in Xcode koppeln und ihm vertrauen, auf Nachfrage den Entwickler
 
 ### Signierung und eigene App-Kennung
 
-Weitergegebene Quellcode-ZIPs enthalten keine Team-Kennung. Nach dem Entpacken dein eigenes Team wählen. Wer für einen eigenständigen Ableger eine neue Bundle-Kennung verwendet, passt die Kennungen der Mac-App und der Erweiterung, die Schlüsselbund-Gruppen, die Entitlements und die Suche nach der Mac-Bundle-Kennung in `Apps/macOS/ShortcutAutomation.swift` einheitlich an. Vor dem Umbenennen nach `de.presentink` suchen.
+Die Team-Kennung steht nie im Repository und nicht in weitergegebenen Quellcode-ZIPs. Dein eigenes Team gehört wie oben beschrieben in `Config/Signing.local.xcconfig`. Wer für einen eigenständigen Ableger eine neue Bundle-Kennung verwendet, passt die Kennungen der Mac-App und der Erweiterung, die Schlüsselbund-Gruppen, die Entitlements und die Suche nach der Mac-Bundle-Kennung in `Apps/macOS/ShortcutAutomation.swift` einheitlich an. Vor dem Umbenennen nach `de.presentink` suchen.
 
 **Beim Installieren in den Programme-Ordner das ganze, richtig signierte Paket `PresentInk.app` kopieren.** Ein unsigniertes oder nur ad hoc signiertes Programm ohne die nötigen Entitlements kommt nicht an die gemeinsame Schlüsselbund-Gruppe der Kurzbefehle und meldet unter Umständen **−34018**. Signierung oder Schlüsselbund-Schutz nicht entfernen, um das zu umgehen.
 
@@ -86,7 +86,7 @@ DEVELOPMENT_TEAM=DEINE_TEAM_ID ./Tools/build.sh mac
 CONFIGURATION=Release ./Tools/build.sh mac
 ```
 
-Fehlen Provisioning-Profile, zuerst die automatische Signierung in Xcode einrichten. Der Simulator-Bau schaltet die Signierung ab, die Bauten für Mac und echtes Gerät nicht. Das Skript baut nur: Es installiert, startet oder ersetzt keine laufenden Apps.
+Ohne `Config/Signing.local.xcconfig` (oder `DEVELOPMENT_TEAM=…`) brechen die Bauten für Mac und iPad mit „requires a development team“ ab. Fehlen Provisioning-Profile, einmal aus Xcode bauen, damit die automatische Signierung sie anlegt. Der Simulator-Bau schaltet die Signierung ab, die Bauten für Mac und echtes Gerät nicht. Das Skript baut nur: Es installiert, startet oder ersetzt keine laufenden Apps.
 
 | Bau | Ergebnis (Debug) |
 | --- | --- |
@@ -163,7 +163,7 @@ swift test --package-path Packages/PresentInkLink
 python3 Tools/render_help.py
 ```
 
-Nach Änderungen an der erzeugten Hilfe die Mac-App neu bauen. Der letzte Prüflauf bestand **38 Core-Tests und 19 Link-Tests**. Umfang und noch ausstehende Prüfungen auf echter Hardware stehen im [Prüfstand](BUILD-STATUS.md) und in den [Korrekturen aus dem Review](Docs/Review-Fixes.md). Ältere Einträge in diesen Dokumenten sind nur noch Geschichte.
+Nach Änderungen an der erzeugten Hilfe die Mac-App neu bauen. Der letzte Testlauf bestand **57 Core-Tests und 23 Link-Tests**. Umfang und noch ausstehende Prüfungen auf echter Hardware stehen im [Prüfstand](BUILD-STATUS.md) und in den [Korrekturen aus dem Review](Docs/Review-Fixes.md). Ältere Einträge in diesen Dokumenten sind nur noch Geschichte.
 
 - [Übersicht der Dokumentation](Docs/README.md)
 - [Deutsche Anleitung](Docs/Anleitung.md)

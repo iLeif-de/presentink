@@ -46,7 +46,7 @@ The two Swift packages are included locally. Building does not require an OpenAI
 ## Build and run in Xcode
 
 1. Download/clone the source and open **`PresentInk.xcodeproj`**.
-2. Under **Signing & Capabilities**, choose your own team. Enable automatic signing. Use the same team for **PresentInkMac** and **PresentInkShortcuts**, which share a dedicated Keychain access group.
+2. Create `Config/Signing.local.xcconfig` (ignored by Git) containing your team ID: `DEVELOPMENT_TEAM = YOURTEAMID`. All targets read it from there, so **PresentInkMac** and **PresentInkShortcuts** use the same team, as their shared Keychain access group requires. Leave the team empty under **Signing & Capabilities** and keep automatic signing on. The iPad simulator builds without this file.
 3. Select the appropriate scheme and destination:
 
 | App | Scheme | Destination |
@@ -63,7 +63,7 @@ For a physical iPad, pair/trust the device in Xcode, enable Developer Mode when 
 
 ### Signing and your own app identity
 
-Shared source ZIPs remove the development team ID. Select your own team after extraction. If using a new bundle identifier for an independent fork, update the Mac app and extension identifiers, Keychain access groups, entitlements, and the Mac bundle identifier lookup in `Apps/macOS/ShortcutAutomation.swift` consistently. Search for `de.presentink` before renaming.
+The team ID is never part of the repository or of shared source ZIPs. Put your own team in `Config/Signing.local.xcconfig` as described above. If using a new bundle identifier for an independent fork, update the Mac app and extension identifiers, Keychain access groups, entitlements, and the Mac bundle identifier lookup in `Apps/macOS/ShortcutAutomation.swift` consistently. Search for `de.presentink` before renaming.
 
 **Copy the entire correctly signed `PresentInk.app` bundle** when installing into Applications. An unsigned/ad-hoc executable without the required entitlements cannot access the shared Shortcuts Keychain group and may report **−34018**. Do not remove signing or Keychain protections to work around this.
 
@@ -86,7 +86,7 @@ DEVELOPMENT_TEAM=YOUR_TEAM_ID ./Tools/build.sh mac
 CONFIGURATION=Release ./Tools/build.sh mac
 ```
 
-Configure automatic signing in Xcode first if provisioning profiles are missing. The simulator build disables signing; the Mac and physical-device builds do not. The script builds only: it does not install, launch, or replace running apps.
+Without `Config/Signing.local.xcconfig` (or `DEVELOPMENT_TEAM=…`), the Mac and iPad builds stop with “requires a development team”. If provisioning profiles are missing, build once from Xcode so automatic signing can create them. The simulator build disables signing; the Mac and physical-device builds do not. The script builds only: it does not install, launch, or replace running apps.
 
 | Build | Debug product |
 | --- | --- |
@@ -163,7 +163,7 @@ swift test --package-path Packages/PresentInkLink
 python3 Tools/render_help.py
 ```
 
-Rebuild the Mac app after changing generated help. The latest review run passed **38 Core tests and 19 Link tests**. See [build evidence](BUILD-STATUS.md) and [review corrections](Docs/Review-Fixes.md) for the scope and outstanding hardware checks. Older entries in those documents are historical.
+Rebuild the Mac app after changing generated help. The latest test run passed **57 Core tests and 23 Link tests**. See [build evidence](BUILD-STATUS.md) and [review corrections](Docs/Review-Fixes.md) for the scope and outstanding hardware checks. Older entries in those documents are historical.
 
 - [Documentation index](Docs/README.md)
 - [English user guide](Docs/UserGuide.md)
