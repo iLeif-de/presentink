@@ -198,6 +198,12 @@ python3 Tools/archive.py --output /tmp/PresentInk-source.zip
 
 The ZIP is written beside the project by default. It excludes build products, user-specific Xcode data, provisioning profiles, and certificates, and removes the team ID from the archived project without changing your local project. It includes `SharedUI` and checks directly referenced Xcode inputs. Review new source/assets for secrets before sharing; the archive helper is not a complete secret scanner. Test a shared release by extracting its ZIP to a clean directory and building both schemes there.
 
+## No warranty, no support
+
+This is a private hobby project, built in my spare time. It is provided as is, without any warranty and without support: I do not promise that it is free of errors, that it will be maintained, or that issues and questions will be answered. Use it at your own risk and back up your data first.
+
+*Deutsch:* Privates Hobbyprojekt, ohne Gewähr und ohne Support. Die Nutzung erfolgt auf eigene Gefahr.
+
 ## License and AI-assisted development
 
 This project is licensed under the **MIT License**; see [LICENSE](LICENSE). You may use, modify, and redistribute the covered material, including commercially, subject to preserving the license and copyright notice.
